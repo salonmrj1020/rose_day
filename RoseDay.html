@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Rose Day! 🌹</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating hearts -->
+    <div class="heart" style="left: 10%; animation-delay: 0s;">💕</div>
+    <div class="heart" style="left: 30%; animation-delay: 2s;">💖</div>
+    <div class="heart" style="left: 50%; animation-delay: 4s;">💗</div>
+    <div class="heart" style="left: 70%; animation-delay: 6s;">💝</div>
+    <div class="heart" style="left: 90%; animation-delay: 8s;">💕</div>
+    <div class="heart" style="left: 20%; animation-delay: 10s;">💖</div>
+    <div class="heart" style="left: 80%; animation-delay: 12s;">💗</div>
+
+    <div class="container">
+        <!-- Photo Modal -->
+        <div id="photoModal" class="photo-modal" onclick="closePhotoModal()">
+            <span class="photo-modal-close">&times;</span>
+            <img id="modalImage" src="" alt="Full size photo">
+        </div>
+
+        <!-- Screen 1: Welcome -->
+        <div id="screen1" class="screen">
+            <img src="Photos/r7.jpeg" alt="Couple holding hands" class="hero-image">
+            <h1>Happy Rose Day baby! 🌹</h1>
+            <p>A special surprise is waiting for you...</p>
+            <button class="button" onclick="goToScreen(2)">Open Surprise ✨</button>
+        </div>
+
+        <!-- Screen 2: Memories -->
+        <div id="screen2" class="screen hidden">
+            <div class="gallery-header">
+                <h2>Our Beautiful Memories</h2>
+                <span style="font-size: 1.8em;">💕</span>
+            </div>
+            <p style="margin-bottom: 20px; color: #a8537a; font-size: 1em;">Every moment with you is precious</p>
+            <div class="photo-grid">
+                <img src="Photos/r1.jpeg" alt="Memory 1" class="photo-item large" onclick="openPhotoModal(this.src)">
+                <img src="Photos/r2.jpeg" alt="Memory 2" class="photo-item" onclick="openPhotoModal(this.src)">
+                <img src="Photos/r3.jpeg" alt="Memory 3" class="photo-item tall" onclick="openPhotoModal(this.src)">
+                <img src="Photos/r4.jpeg" alt="Memory 4" class="photo-item" onclick="openPhotoModal(this.src)">
+                <img src="Photos/r5.jpeg" alt="Memory 5" class="photo-item" onclick="openPhotoModal(this.src)">
+                <img src="Photos/r6.jpeg" alt="Memory 6" class="photo-item large" onclick="openPhotoModal(this.src)">
+                <img src="Photos/r7.jpeg" alt="Memory 7" class="photo-item" onclick="openPhotoModal(this.src)">
+                <img src="Photos/r8.jpeg" alt="Memory 8" class="photo-item tall" onclick="openPhotoModal(this.src)">
+                <img src="Photos/r9.jpeg" alt="Memory 9" class="photo-item" onclick="openPhotoModal(this.src)">
+                <img src="Photos/r10.jpeg" alt="Memory 10" class="photo-item" onclick="openPhotoModal(this.src)">
+                <img src="Photos/r12.jpeg" alt="Memory 12" class="photo-item" onclick="openPhotoModal(this.src)">
+            </div>
+            <button class="button" onclick="goToScreen(3)">Next →</button>
+        </div>
+
+        <!-- Screen 3: Pick a Rose -->
+        <div id="screen3" class="screen hidden">
+            <h2>Pick a Rose 🌹</h2>
+            <p>Find the hidden message...</p>
+            <p class="rose-hint">Click on a rose to reveal your surprise!</p>
+            <div class="roses">
+                <div class="rose" onclick="pickRose(1)">🌹</div>
+                <div class="rose" onclick="pickRose(2)">🌹</div>
+                <div class="rose" onclick="pickRose(3)">🌹</div>
+            </div>
+            <div id="roseMessage" class="message"></div>
+        </div>
+
+        <!-- Screen 4: Love Letter -->
+        <div id="screen4" class="screen hidden">
+            <div class="letter-container">
+                <div class="photo-with-text">
+                    <img src="Photos/r13.jpeg" alt="Our Memory" class="letter-photo">
+                </div>
+                <div class="letter">
+                    <p class="letter-greeting">"To My Favorite Person, 💝"</p>
+                    <p class="letter-text">
+                        You came into my life like a beautiful dream, and now I never want to wake up.
+                        <br><br>
+                        Your smile lights up my darkest days, your laugh is my favorite sound, and your love is my greatest blessing.
+                        <br><br>
+                        With you, I've found my home, my peace, and my forever.
+                        <br><br>
+                        Thank you for choosing me. Thank you for loving me.
+                        <br><br>
+                        Happy Rose Day, my love! ❤️🌹
+                    </p>
+                </div>
+            </div>
+            <button class="button" onclick="goToScreen(5)">One More Thing... 💕</button>
+        </div>
+
+        <!-- Screen 5: Final Message -->
+        <div id="screen5" class="screen hidden">
+            <div class="valentine-container">
+                <div class="hearts-decoration">
+                    <span class="floating-heart h1">💕</span>
+                    <span class="floating-heart h2">💖</span>
+                    <span class="floating-heart h3">💗</span>
+                    <span class="floating-heart h4">💝</span>
+                </div>
+                <h1 class="final-title">Will You Be My Valentine? 💕</h1>
+                <img src="Photos/r11.jpeg" alt="Us" class="final-image">
+                <div class="valentine-message">
+                    <p class="valentine-text">
+                        From the moment I met you,<br>
+                        I knew you were special.<br>
+                        You make every day brighter,<br>
+                        and my heart fuller.
+                    </p>
+                    <p class="valentine-question">
+                        I Love you Machha❤️❤️
+                    </p>
+                </div>
+                <div class="button-group">
+                    <button class="button yes-button" id="yesButton" onclick="showYesResponse()">Yes! 💕</button>
+                    <button class="button no-button" id="noButton" onclick="showNoResponse()">No 😢</button>
+                </div>
+                <div id="response" class="response-message"></div>
+            </div>
+            <button class="button replay-button" onclick="replay()" style="margin-top: 20px;">Replay</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
